@@ -35,11 +35,10 @@ jobs:
       env:
         REPO_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       run: |
-
         echo "# First Line of our report" >> report.md
         echo "## Bar Plots" >> report.md
-        echo '![](./bars.png "Bar plot")' >> report.md
+        echo '![](./bars.png, "Bar plot")' >> report.md
         echo "## Line Plots" >> report.md
-        echo '![](./lines.png "Bar plot")' >> report.md
+        echo '![](./lines.png, "Line plot")' >> report.md
 
         cml comment create report.md
