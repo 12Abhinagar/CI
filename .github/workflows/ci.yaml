@@ -30,7 +30,7 @@ jobs:
 
     - name: Create CML report
       env:
-        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        GITHUB_TOKEN: ${{ secrets.TOKEN_NAME }}
       run: |
         echo "# First Line of our report" >> report.md  
         echo "## Bar Plot" >> report.md
@@ -39,4 +39,3 @@ jobs:
         echo "![](./lines.png, "Line Plot")" >> report.md
         
         cml comment create report.md
-        
