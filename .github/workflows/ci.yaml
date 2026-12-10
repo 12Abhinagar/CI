@@ -33,7 +33,7 @@ jobs:
 
     - name: Create CML report
       env:
-        GITHUB_TOKEN: ${{ secrets.TOKEN_NAME }}
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       run: |
         echo "# First Line of our report" >> report.md  
         echo "## Bar Plot" >> report.md
