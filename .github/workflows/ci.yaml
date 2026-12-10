@@ -33,18 +33,13 @@ jobs:
 
     - name: Create CML report
       env:
-        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        REPO_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       run: |
-        cat <<'EOF' > report.md
-        # First Line of our report
 
-        ## Bar Plot
-
-        ![inline](./bars.png)
-
-        ## Line Plot
-
-        ![inline](./lines.png)
-        EOF
+        echo "# First Line of our report" >> report.md
+        echo "## Bar Plots" >> report.md
+        echo '![](./bars.png "Bar plot")' >> report.md
+        echo "## Line Plots" >> report.md
+        echo '![](./lines.png "Bar plot")' >> report.md
 
         cml comment create report.md
