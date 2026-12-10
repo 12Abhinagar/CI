@@ -35,10 +35,13 @@ jobs:
       env:
         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       run: |
-        echo "# First Line of our report" >> report.md  
+        bar_url=$(cml publish bars.png)
+        line_url=$(cml publish lines.png)
+
+        echo "# First Line of our report" > report.md
         echo "## Bar Plot" >> report.md
-        echo '![](./bars.png "Bar Plot")' >> report.md
+        echo "![Bar Plot]($bar_url)" >> report.md
         echo "## Line Plot" >> report.md
-        echo '![](./lines.png "Line Plot")' >> report.md
-        
+        echo "![Line Plot]($line_url)" >> report.md
+
         cml comment create report.md
