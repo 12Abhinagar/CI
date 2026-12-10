@@ -37,8 +37,8 @@ jobs:
       run: |
         echo "# First Line of our report" >> report.md  
         echo "## Bar Plot" >> report.md
-        echo '![](./bars.png, "Bar Plot")' >> report.md
+        echo '![](./bars.png "Bar Plot")' >> report.md
         echo "## Line Plot" >> report.md
-        echo '![](./lines.png, "Line Plot")' >> report.md
+        echo '![](./lines.png "Line Plot")' >> report.md
         
         cml comment create report.md
